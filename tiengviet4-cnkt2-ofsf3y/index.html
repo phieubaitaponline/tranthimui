@@ -1523,6 +1523,9 @@ updateNav=function(){ _un(); if(phase!=='quiz') return;
     const h=navEl.querySelector('[data-g="'+gi+'"] .grp-h span'); if(h) h.textContent='Các câu hỏi'; });
   const lab=document.getElementById('navtoglab'); if(lab) lab.textContent='Danh sách câu · đã trả lời '+soDaLam()+'/'+N;
   const nb=document.getElementById('navbody'); if(nb&&!nb.querySelector('.tp-navnop')) nb.insertAdjacentHTML('beforeend','<div class="tp-navnop"><button class="btn-nop" data-tp-nop="1">Nộp bài</button></div>'); };
+// chuyển câu: mọi cỡ màn hình đưa THẺ CÂU HỎI lên ngay dưới thanh trạng thái (không dừng ở danh sách câu) – người dùng dặn 08/12/2026
+_dichKhung=function(){ const k=_khung(); if(!k.card) return k.hdH;
+  return Math.max(0,Math.round(k.card.getBoundingClientRect().top+window.scrollY-k.sbH-8)); };
 function di(i){ stopAudio(); cur=i; view=i; picked=null; renderQuestion(); ganKhung(true); }
 document.addEventListener('click',e=>{ if(phase!=='quiz') return;
   if(e.target.closest('[data-tp-nop]')){ e.preventDefault(); e.stopPropagation(); hoiNop(); return; }
