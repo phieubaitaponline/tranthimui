@@ -737,9 +737,9 @@ function body(i){
     if(q.stem) h+=`<div class="stem">${esc(q.stem)}</div>`;
     if(q.sentences){
       const img1=(!q.images_per_sentence&&q.assets.images.length===1)?q.assets.images[0]:null;
-      const linesH=`<div class="lines">`+q.sentences.map((sn,k)=>{const p=blanks(sn);const im=q.images_per_sentence?media(q.images_per_sentence[k],'line',ALT[q.images_per_sentence[k]]):'';
+      let ks=0; const linesH=`<div class="lines">`+q.sentences.map((sn,k)=>{const p=blanks(sn);const im=q.images_per_sentence?media(q.images_per_sentence[k],'line',ALT[q.images_per_sentence[k]]):'';
         const day=!p[0].trim()&&!(p[1]||'').trim();
-        return `<div class="line">${im}<span class="txt${day?' day':''}">${k+1}. ${esc(p[0])}${slot(k,day)}${esc(p[1]||'')}</span></div>`;}).join('')+`</div>`;
+        return `<div class="line">${im}<span class="txt${day&&p.length===2?' day':''}">${k+1}. ${p.map((g,j)=>esc(g)+(j<p.length-1?slot(ks++,day&&p.length===2):'')).join('')}</span></div>`;}).join('')+`</div>`;
       h+=(img1?`<div class="dfsplit"><div>${media(img1,'dfimg',ALT[img1])}<p class="note dfzoom">Bấm vào hình để xem to hơn.</p></div>${linesH}</div>`:linesH+`<div style="height:16px"></div>`)+bankHTML(i,q.cards,used);
     } else {const img=sceneImg(q);let k=0;
       const p=blanks(q.sentence);
